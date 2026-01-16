@@ -1,0 +1,201 @@
+everything was fine but in this once jsut remove the charts and bargraphs i mean i wwant to see output without graphs and charts once provide code according to it dont chnage overall code again just change this only
+
+I'll remove the charts and bar graphs from the application for you!
+
+I'll remove the charts and graphs from your code!
+
+I'll remove the charts and graphs from your code by making targeted changes to both files.
+
+Now update your app.js file. Find and replace these sections:
+
+1. Remove the chart initialization lines in renderUserDashboard function:
+
+Find this code (around line 665-676):
+
+        ${(currentUserGoals.length > 0 || currentUserTransactions.length > 0) ? `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 32px; margin-bottom: 40px;">
+          ${currentUserGoals.length > 0 ? `
+          <div class="card-shadow" style="background: white; padding: 32px; border-radius: 16px;">
+            <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 24px; color: #1e293b;">Goals Progress</h3>
+            <canvas id="goalsProgressChart" style="max-height: 300px;"></canvas>
+          </div>
+          ` : ''}
+          ${currentUserTransactions.length > 0 ? `
+          <div class="card-shadow" style="background: white; padding: 32px; border-radius: 16px;">
+            <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 24px; color: #1e293b;">Spending Overview</h3>
+            <canvas id="spendingChart" style="max-height: 300px;"></canvas>
+          </div>
+          ` : ''}
+        </div>
+        ` : ''}
+
+Replace it with:
+
+(Just remove that entire section)
+
+2. Remove the setTimeout chart initialization:
+
+Find this line (around line 694):
+
+      setTimeout(initializeCharts, 100);
+
+Replace it with:
+
+(Just remove that line)
+
+3. Remove the chart functions at the bottom:
+
+Find this entire section (around line 1130-1190):
+
+// ========================================
+// CHARTS
+// ========================================
+function initializeCharts() {
+  const currentUserGoals = userGoals.filter(g => g.userId === currentUser.id);
+  const currentUserTransactions = userTransactions.filter(t => t.userId === currentUser.id);
+  
+  // Goals Progress Chart
+  if (currentUserGoals.length > 0) {
+    const goalsCtx = document.getElementById('goalsProgressChart');
+    if (goalsCtx) {
+      new Chart(goalsCtx, {
+        type: 'bar',
+        data: {
+          labels: currentUserGoals.map(g => g.goalTitle),
+          datasets: [{
+            label: 'Target',
+            data: currentUserGoals.map(g => g.targetAmount),
+            backgroundColor: '#3b82f6',
+          }, {
+            label: 'Current',
+            data: currentUserGoals.map(g => g.currentAmount),
+            backgroundColor: '#10b981',
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: { 
+            legend: { display: true },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return context.dataset.label + ': $' + context.parsed.y.toLocaleString();
+                }
+              }
+            }
+          },
+          scales: { 
+            y: { 
+              beginAtZero: true,
+              ticks: {
+                callback: function(value) {
+                  return '$' + value.toLocaleString();
+                }
+              }
+            } 
+          }
+        }
+      });
+    }
+  }
+  
+  // Spending Overview Chart
+  if (currentUserTransactions.length > 0) {
+    const spendingCtx = document.getElementById('spendingChart');
+    if (spendingCtx) {
+      const categorySpending = {};
+      currentUserTransactions.forEach(t => {
+        if (t.category !== 'Income') {
+          categorySpending[t.category] = (categorySpending[t.category] || 0) + t.amount;
+        }
+      });
+      
+      new Chart(spendingCtx, {
+        type: 'doughnut',
+        data: {
+          labels: Object.keys(categorySpending),
+          datasets: [{
+            data: Object.values(categorySpending),
+            backgroundColor: ['#3b82f6', '#1e40af', '#10b981', '#f59e0b', '#ef4444', '#60a5fa', '#8b5cf6']
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: { 
+            legend: { position: 'right' },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return context.label + ': $' + context.parsed.toLocaleString();
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+  }
+}
+
+function initializeAdminCharts() {
+  // Admin charts can be added here if needed
+}
+
+Replace it with:
+
+(Just remove the entire CHARTS section)
+
+That's it! Now your application will work exactly the same but without any charts or graphs. All the functionality remains intact - login, registration, goals, transactions, admin panel - just without the visual charts. 🎉
+
+
+and also there is no option to naviagte also i mean to naviagte arrwows are not working whyy
+
+I understand you want navigation arrows to go back and forth between pages. Let me add navigation arrows for you!
+
+I'll add a back button for navigation! Let me add the functionality to your app.js file.
+
+Add this function right after the navigateTo function (around line 120):
+
+// Back navigation
+function goBack() {
+  navigateTo('home');
+}
+
+Then update the renderNavBar function (around line 348) to include a back button:
+
+Find:
+
+function renderNavBar() {
+  return `
+    <nav style="background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100;">
+      <div style="max-width: 1200px; margin: 0 auto; padding: 20px; display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="font-size: 24px; font-weight: 800; background: linear-gradient(135deg, #1e40af 0%, #60a5fa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0;">WealthTrack</h2>
+
+Replace with:
+
+function renderNavBar() {
+  const showBackButton = currentPage !== 'home' && !currentUser;
+  return `
+    <nav style="background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100;">
+      <div style="max-width: 1200px; margin: 0 auto; padding: 20px; display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          ${showBackButton ? `
+            <button onclick="goBack()" style="background: #f1f5f9; border: none; border-radius: 8px; padding: 8px 12px; cursor: pointer; display: flex; align-items: center; gap: 6px; color: #475569; font-weight: 600; transition: all 0.2s;" onmouseover="this.style.background='#e2e8f0'" onmouseout="this.style.background='#f1f5f9'">
+              <svg style="width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none;" viewBox="0 0 24 24">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+              </svg>
+              Back
+            </button>
+          ` : ''}
+          <h2 style="font-size: 24px; font-weight: 800; background: linear-gradient(135deg, #1e40af 0%, #60a5fa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; cursor: pointer;" onclick="navigateTo('home')">WealthTrack</h2>
+        </div>
+
+Now you'll have:
+
+✅ Back button appears on Login, Register, About, Contact pages
+✅ Back button takes you to the Home page
+✅ WealthTrack logo is also clickable to go home
+✅ No back button on Home page or when logged in
+The back button will show a nice arrow (←) and say "Back" next to it! 🎉
